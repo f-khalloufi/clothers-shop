@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>clothers-shop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+       <div class="logo">
+    <img src="./logo.png" alt="ClothingStore Logo">
+                  clothers-shop 
+        </div>
+
+        <button class="cart-btn" onclick="openCart()">
+            🛒 Cart <span class="cart-count" id="cartCount">0</span>
+        </button>
+    </header>
+
+
+<div id="cartPanel" style="display:none; border:1px solid #ccc; padding:10px; width:300px;">
+    <h3>Your Cart</h3>
+    <div id="cartItems"></div>
+    <div id="cartTotal">Total: $0.00</div>
+    <button onclick="checkout()">Checkout</button>
+</div>
+
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Add New Product Section -->
+        <section class="add-product-section">
+            <h2>Add New Product</h2>
+            <form id="productForm">
+                <div class="form-group">
+                    <label>Product Name:</label>
+                    <input type="text" id="productName" required>
+                </div>
+                <div class="form-group">
+                    <label>Category:</label>
+                    <select id="productCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="shirts">Shirts</option>
+                        <option value="pants">Pants</option>
+                        <option value="dresses">Dresses</option>
+                        <option value="shoes">Shoes</option>
+                        <option value="accessories">Accessories</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Price (DT):</label>
+                    <input type="number" id="productPrice" step="5" required>
+                </div>
+                <div class="form-group">
+                  <label>Image URL:</label>
+                   <input type="text" id="productIcon" maxlength="200" placeholder="ex: images/tshirt1.jpg ou https://...">
+                </div>
+
+                <button type="button" class="btn btn-success" onclick="addNewProduct()">Add Product</button>
+            </form>
+        </section>
+
+        <!-- Products Grid -->
+        <section>
+            <h2>Our Products</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCart()">&times;</span>
+            <h2>Shopping Cart</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total" id="cartTotal">Total: 0.00 DT</div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-about">
+            <h3>About ClothingShop</h3>
+            <p>Your one-stop online store for trendy clothing and accessories. Quality products at great prices!</p>
+        </div>
+        <div class="footer-contact">
+            <h3>Contact Us</h3>
+            <p>Phone: +216 21245278</p>
+            <p>Location: Tunis, Tunisia</p>
+        </div>
+        <div class="footer-map">
+            <h3>Find Us Here</h3>
+            <!-- Simple embedded map -->
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3200.123456789!2d10.18153!3d36.8065!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x123456789abcdef!2sTunis!5e0!3m2!1sen!2stn!4v1692833620000" 
+                width="100%" 
+                height="150" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy"
+            ></iframe>
+        </div>
+    </div>
+</footer>
+
+</html>
